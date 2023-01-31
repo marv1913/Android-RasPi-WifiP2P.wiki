@@ -4,7 +4,7 @@
 
 * Einleitung
 * Aufbau
-* Python Wi-Fi Direct Connector
+* [Python Wi-Fi Direct Connector](https://github.com/marv1913/Android-RasPi-WifiP2P/wiki/Raspberry-Pi-Wi-Fi-Direct-Connector)
 * Android App - Android-Raspi-P2P
 
 ## Einleitung
