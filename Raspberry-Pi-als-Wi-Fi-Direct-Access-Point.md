@@ -34,6 +34,6 @@ Die Dokumentation zu dieser abstrakten Klassen ist als [Github Page](https://mar
 
 #### Beispiel: SimpleMessenger
 
-Bei der Klasse SimpleMessenger handelt es sich um ein Beispiel, welche zeigt wie die abstrakte Klasse WifiDirectSocket verwendet werden kann, um WiFi Direct für die Kommunkation zu nutzen. Die Klasse implementiert ein einfaches Kommandozeilen-Chatprogramm. Da der Großteil der Logik für den Verbindungsaufbau bereits in der abstrakten Klasse WifiDirectSocket nimplementiert worden ist, werden für die Chat-Anwendung nur sehr wenige Codezeilen benötigt.
+Bei der Klasse `SimpleMessenger` handelt es sich um ein Beispiel, welche zeigt wie die abstrakte Klasse `WifiDirectSocket` verwendet werden kann, um WiFi Direct für die Kommunkation zu nutzen. Die Klasse implementiert ein einfaches Kommandozeilen-Chatprogramm. Da der Großteil der Logik für den Verbindungsaufbau bereits in der abstrakten Klasse WifiDirectSocket nimplementiert worden ist, werden für die Chat-Anwendung nur sehr wenige Codezeilen benötigt.
 
 ![Klassendiagramm WifiDirectSocket](https://www.plantuml.com/plantuml/svg/dLCnRp8n3DtpAomcq2SOlh53nT2r4vKwMY7dGiIHHB6XhIZ_lRue9rJ2G3jTdFTUdfylMRBOB8TzRvW4WjqJ9-jeHSbcAp53Y86CSRrbXidAxrDFpyHCOKDv0fOX_K_eOWZabBvuzsyUEv-rGevkHuA3Pd6bX9C1-1S3kjvJaF40wgQpdq3dkSKoEV97GcsMxOQczVi0wqyXBYorwL3eGreIIvwPix5hNLWdKBEzQkTFfV5LwVkkS8jhbGPJ-ohnCO3w5K1tjv45YhyMAUQXy650hW8noZQJxHH_AOk1SXXp-x2vuEiO-o7lQOnpXjjJRJdjW5lQtRCUSPHOJxx5B9SDcVAHSfrWyPmZ5cXqg_ccLHHJ2nIHsvBRuMNQkdysVxkGy_dNu-z_jrbgTdqztm00)  
