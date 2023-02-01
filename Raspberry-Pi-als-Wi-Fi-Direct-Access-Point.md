@@ -26,6 +26,8 @@ Nachdem das Smartphone mit dem Access Point vom Raspberry Pi verbunden worden is
 
 ![Sockets](https://www.plantuml.com/plantuml/svg/RO-zJiKm38LtFuMLWU6ALEfLLO7uKQM-00CRC8J4GDJYH8wX8DHtfw6CrzEnpf7zdQ6e4_rudm4qwanuFzxPCJ6JrvWOW9SGtIl-02AJBaac55VoCubyM_NP5f9F4bkIdqZ_SdLS24Abu0sQzlBOjFr5qpMjWNyx7xFrSoHMV3WP_JBd6AXuYRboL1ElpvRu4W_TxIDlEhybfaDVb_tI9dO8ytHL_womma0SjdA_)
 
+Wenn für die Konfiguration des Raspberry Pi's das [config.sh](https://github.com/marv1913/Android-RasPi-WifiP2P/blob/main/raspberry-config.sh) Konfigurationsskript verwendet wird, so hat der Raspberry Pi die IP-Adresse `192.168.4.1`. Diese IP-Adresse sollte muss für die Initialisierung des Server-Sockets verwendet werden.
+
 Dabei ist es egal welche Programmiersprache verwendet wird, um den Socket zu initalisieren. Somit ist es für eine Vielzahl an Anwendungen möglich die WiFi Direct Schnittstelle zur Kommunikation zu nutzen.
 
 ### Verwendung der abstrakten Klasse WifiDirectSocket
