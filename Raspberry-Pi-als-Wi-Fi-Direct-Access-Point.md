@@ -14,9 +14,26 @@ Die Anwendung bietet die folgenden Funktionen:
 - eine Verbindung zu einem Wi-Fi Direct Gerät herstellen
 - auf eine eingehende Verbindung warten und die Verbindungsanfrage bestätigen
 
-Die Klasse WifiDirectConnector implementiert diese Funktionen:
+Die genannten Funktionen werden von der Klasse WifiDirectConnector implementiert.
 
+![Klassendiagramm WifiDirectConnector](https://www.plantuml.com/plantuml/svg/XP91J-Cm48Nl-HKMfo9W3nnxM56bBXkfJQ8skpqWP0tEj5WujcLFoguG_ttZAYaHiEmfqhplFNkUSnC8FBMDJW8ICz1WS21nWmuyaFNCM8D98ZM4mCwsQgVcogEar1g3iWFE60JchfsGm-JRSqU9-eYDffzusKl2s4iW82LVsIsln3PRP2BBAxvUp5BEfYoG7pFbTIdI8izvMdqkBh9ytX6hrIoVlzTkryNFKgpvglZ51-PZohQSYNIPYHzyMVvRNMQRYkTVw4KwgxBY2oBUgEHylVa_8kQyccNBWUpG2_c8yac0zWZrdw5bh2Sr7fH44H_o29-pg-_imLhzPdfs8AHM0WwWD3ned9n7iSyGP4KVedOZPXHyoO086qTXofIXIqQgmUWB6j4TP-yJ2VmUgG_kiwRnKKf47-4h_8so9JpTJjgc0LDF-kzncKkcziPw5B6eDdHCtQKKZfGreE-KeVkuRr_dHJpnj41_TfXq5FeTV2X9gq1t_Otkexs1fy4b3YgeKrCU6tj0ORrx12FYlx_tjdLXhBwDk-bhajoWgTj6_mK0)
 
-![class diagramm](http://www.plantuml.com/plantuml/svg/dLHBJ-C-4B_tKrYSYg0SE790L6tW7wcFgkr_EI0qSfqXjKZio3Cje2xVVUFWa6x30hkdjFuzF8_nN15Bnviywn2oC397AgJ21HRIIRPE66kmqr6P91972vqN6OwH24sAxaX84iLv0SeQWwgadptf1ms9TgWOoAf7PF2QimEbs7M4EB46LARHS6s0IVVuTo3HrCPATzHRX1o9P8hTyBqGgnT6gbY49W76PswJYDrnvxLEwROCU5Z5EmX9V9LMSzhMlYMs8vQirQkuYPPm6r_744-MqVowFuX4TVy-PtO-Wy5qCea6ou_1wtWoB1dZSNyoFCHkvjF_Pp2FnjCVKSrfkzpE-Z0OnV1VD9hz6Ht5YsKq-GIV3lhBUFe9mqSqYwBvuciA3ADbFnxLJDyojKRr239pA9ENlOb8SAiLWf5vQ9xeNOgLjLaZUYga7nYGMwapkShmRLI21x25OA8V6iw-yQcGp9WNJ1T26puLh7FqEieGY-hiq96bIv63SV2wy4sP8JfFxk4pgWtZUtJAvhaqIJTygsHEXKwDTGY-K1igEKdfCYrOMoEpEstutkSRodcI8ZS9XBkfMxBGFSXMaJ9DV1SYklVoN3xMAjXgqk-LSfZRBO9rnLeQyBEVEhifQ1zjZhl-_SWLiPEAHUiXBQft_wtbS7Qe4Zi_2q6YhV7pKG7bwTeIlqzMOPt_eur73XO20Q_z59NuilhXAPjwRsYJDdWzHxiwdLVnuLPgSzeBgatx_gwgSM0Rd3za-cKDX6wBBbImkhC7K47rRI6_RX3PeWrKehVNqrIxQko_BVHUx-VbtxUxSuKcsUJPBm00)  
+Die Methoden der Klasse können direkt von einer anderen Python-Klasse aufgerufen werden. Zudem implementiert die Klasse ein CLI, womit die Anwendung auch standalone verwendet werden kann, um die P2P Verbindung aufzubauen. Das ist in dem Fall sinnvoll, wenn der Code für den Datenaustausch in einer anderen Programmiersprache als Python geschrieben werden soll.
 
 ## Senden und Empfangen von Daten unter Verwendung von Wi-Fi Direct
+
+Nachdem das Smartphone mit dem Access Point vom Raspberry Pi verbunden worden ist, können zwischen den beiden Endgeräten Daten ausgetauscht werden. Dazu wird auf dem Raspberry Pi ein TCP-Server-Socket gestartet und auf dem Smartphone ein TCP-Client-Socket, welches eine Verbindung zum Server-Socket aufbaut.
+
+Dabei ist es egal welche Programmiersprache verwendet wird, um den Socket zu initalisieren. Somit ist es für eine Vielzahl an Anwendungen möglich die WiFi Direct Schnittstelle zur Kommunikation zu nutzen.
+
+### Verwendung der abstrakten Klasse WifiDirectSocket
+
+Um das Erstellen einer Python-Anwendung für den Datenaustausch über WiFi Direct zu erleichtern, stellt das Repository die abstrakte Klasse `WifiDirectSocket` bereit. Wenn eine Klasse von dieser Klasse abgeleitet wird, müssen nur wenige Event-Methoden implementiert, um die P2P nutzen zu können. Auf diese Weise kann mit nur wenigen Zeilen Code P2P Verbindung in neue oder bestehende Anwendungen integriert werden.
+
+Die Dokumentation zu dieser abstrakten Klassen ist als [Github Page](https://marv1913.github.io/Android-RasPi-WifiP2P/docs/python_p2p_connector/p2p_connector/wifi_direct_socket.html) innerhalb dieses Repositories gehostet.
+
+#### Beispiel: SimpleMessenger
+
+Bei der Klasse SimpleMessenger handelt es sich um ein Beispiel, welche zeigt wie die abstrakte Klasse WifiDirectSocket verwendet werden kann, um WiFi Direct für die Kommunkation zu nutzen. Die Klasse implementiert ein einfaches Kommandozeilen-Chatprogramm. Da der Großteil der Logik für den Verbindungsaufbau bereits in der abstrakten Klasse WifiDirectSocket nimplementiert worden ist, werden für die Chat-Anwendung nur sehr wenige Codezeilen benötigt.
+
+![Klassendiagramm WifiDirectSocket](https://www.plantuml.com/plantuml/svg/dLCnRp8n3DtpAomcq2SOlh53nT2r4vKwMY7dGiIHHB6XhIZ_lRue9rJ2G3jTdFTUdfylMRBOB8TzRvW4WjqJ9-jeHSbcAp53Y86CSRrbXidAxrDFpyHCOKDv0fOX_K_eOWZabBvuzsyUEv-rGevkHuA3Pd6bX9C1-1S3kjvJaF40wgQpdq3dkSKoEV97GcsMxOQczVi0wqyXBYorwL3eGreIIvwPix5hNLWdKBEzQkTFfV5LwVkkS8jhbGPJ-ohnCO3w5K1tjv45YhyMAUQXy650hW8noZQJxHH_AOk1SXXp-x2vuEiO-o7lQOnpXjjJRJdjW5lQtRCUSPHOJxx5B9SDcVAHSfrWyPmZ5cXqg_ccLHHJ2nIHsvBRuMNQkdysVxkGy_dNu-z_jrbgTdqztm00)  
