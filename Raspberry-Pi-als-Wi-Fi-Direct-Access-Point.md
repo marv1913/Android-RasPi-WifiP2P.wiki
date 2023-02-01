@@ -24,6 +24,8 @@ Die Methoden der Klasse können direkt von einer anderen Python-Klasse aufgerufe
 
 Nachdem das Smartphone mit dem Access Point vom Raspberry Pi verbunden worden ist, können zwischen den beiden Endgeräten Daten ausgetauscht werden. Dazu wird auf dem Raspberry Pi ein TCP-Server-Socket gestartet und auf dem Smartphone ein TCP-Client-Socket, welches eine Verbindung zum Server-Socket aufbaut.
 
+![Sockets](https://www.plantuml.com/plantuml/svg/RO-zJiKm38LtFuMLWU6ALEfLLO7uKQM-00CRC8J4GDJYH8wX8DHtfw6CrzEnpf7zdQ6e4_rudm4qwanuFzxPCJ6JrvWOW9SGtIl-02AJBaac55VoCubyM_NP5f9F4bkIdqZ_SdLS24Abu0sQzlBOjFr5qpMjWNyx7xFrSoHMV3WP_JBd6AXuYRboL1ElpvRu4W_TxIDlEhybfaDVb_tI9dO8ytHL_womma0SjdA_)
+
 Dabei ist es egal welche Programmiersprache verwendet wird, um den Socket zu initalisieren. Somit ist es für eine Vielzahl an Anwendungen möglich die WiFi Direct Schnittstelle zur Kommunikation zu nutzen.
 
 ### Verwendung der abstrakten Klasse WifiDirectSocket
